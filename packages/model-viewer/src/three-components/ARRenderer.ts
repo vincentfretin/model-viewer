@@ -202,7 +202,7 @@ export class ARRenderer extends EventDispatcher<
         await navigator.xr!.requestSession!('immersive-ar', {
           requiredFeatures: [],
           optionalFeatures: ['hit-test', 'dom-overlay', 'light-estimation'],
-          domOverlay: this.overlay ? {root: this.overlay} : undefined
+          domOverlay: this.overlay ? {root: document.getElementById('domOverlay')!} : undefined
         });
 
     this.threeRenderer.xr.setReferenceSpaceType('local');
@@ -280,7 +280,7 @@ export class ARRenderer extends EventDispatcher<
       this.postSessionCleanup();
     }, {once: true});
 
-    const exitButton = scene.element.shadowRoot!.querySelector(
+    const exitButton = document.querySelector(
                            '.slot.exit-webxr-ar-button') as HTMLElement;
     exitButton.classList.add('enabled');
     exitButton.addEventListener('click', this.onExitWebXRButtonContainerClick);
@@ -288,7 +288,7 @@ export class ARRenderer extends EventDispatcher<
 
     const viewerRefSpace = await currentSession.requestReferenceSpace('viewer');
 
-    this.xrMode = (currentSession as any).interactionMode;
+    this.xrMode = (currentSession as any).interactionMode ?? 'screen-space';
 
     this.tracking = true;
     this.frames = 0;
