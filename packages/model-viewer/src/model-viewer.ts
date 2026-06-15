@@ -20,6 +20,7 @@ import {AnnotationMixin} from './features/annotation.js';
 import {ARMixin} from './features/ar.js';
 import {ControlsMixin} from './features/controls.js';
 import {EnvironmentMixin} from './features/environment.js';
+import {ExtraLightsMixin} from './features/extra-lights.js';
 import {LoadingMixin} from './features/loading.js';
 import {SceneGraphMixin} from './features/scene-graph.js';
 import {StagingMixin} from './features/staging.js';
@@ -29,9 +30,9 @@ import ModelViewerElementBase from './model-viewer-base.js';
 // Requires an import map - "three": "path/to/model-viewer.min.js".
 export {CanvasTexture, FileLoader, Loader, NearestFilter} from 'three';
 
-export const ModelViewerElement =
+export const ModelViewerElement = ExtraLightsMixin(
     AnnotationMixin(SceneGraphMixin(StagingMixin(EnvironmentMixin(ControlsMixin(
-        ARMixin(LoadingMixin(AnimationMixin(ModelViewerElementBase))))))));
+        ARMixin(LoadingMixin(AnimationMixin(ModelViewerElementBase)))))))));
 
 export type ModelViewerElement = InstanceType<typeof ModelViewerElement>;
 
